@@ -100,6 +100,9 @@
           <button class="tog-btn" id="togType" onclick="setMode('type')">By Report Type</button>
         </div>
         <div class="ref-bar">
+          <select class="init-select" id="blindSelect" aria-label="Initial deanonymized reviews" onchange="onInitialChange(this.value)">
+            <option value="">Initial Reviews (3) ▾</option>
+          </select>
           <select class="init-select" id="initSelect" aria-label="Initial reports" onchange="onInitialChange(this.value)">
             <option value="">Initial Reports (11) ▾</option>
           </select>
@@ -161,6 +164,14 @@ async function decryptVault(password) {
 }
 
 function populateInitialDropdown() {
+  const bsel = document.getElementById("blindSelect");
+  bsel.innerHTML = '<option value="">Initial Reviews (3) ▾</option>';
+  (CATALOG.initialReviews3 || []).forEach(x => {
+    const opt = document.createElement("option");
+    opt.value = x.id;
+    opt.textContent = x.family + " (Deanonymized)";
+    bsel.appendChild(opt);
+  });
   const sel = document.getElementById("initSelect");
   sel.innerHTML = '<option value="">Initial Reports (11) ▾</option>';
   ["Codex", "Claude", "Antigravity"].forEach(fam => {
@@ -210,6 +221,9 @@ function renderNav() {
   });
   document.getElementById("btn-meta-run-stats").classList.toggle("active", activeId === "meta-run-stats");
   document.getElementById("btn-meta-final-costs").classList.toggle("active", activeId === "meta-final-costs");
+  const bsel = document.getElementById("blindSelect");
+  if (activeId.startsWith("blind-")) { bsel.value = activeId; bsel.classList.add("active"); }
+  else { bsel.value = ""; bsel.classList.remove("active"); }
   const sel = document.getElementById("initSelect");
   if (activeId.startsWith("init-")) { sel.value = activeId; sel.classList.add("active"); }
   else { sel.value = ""; sel.classList.remove("active"); }
