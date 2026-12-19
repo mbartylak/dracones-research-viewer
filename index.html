@@ -234,6 +234,8 @@ function loadDoc(id) {
 function lockSite() {
   sessionStorage.removeItem("dracones_pw");
   PAGES = null; CATALOG = null;
+  activeId = "meta-run-stats";
+  history.replaceState(null, "", location.pathname + location.search);
   document.getElementById("reportFrame").srcdoc = "";
   document.getElementById("appShell").classList.remove("open");
   document.getElementById("lockScreen").style.display = "flex";
@@ -254,7 +256,7 @@ async function tryUnlock(pw, silent) {
     document.getElementById("lockScreen").style.display = "none";
     document.getElementById("appShell").classList.add("open");
     populateInitialDropdown();
-    loadDoc(activeId);
+    loadDoc(silent ? activeId : "meta-run-stats");
     err.textContent = "";
   } catch (e) {
     sessionStorage.removeItem("dracones_pw");
