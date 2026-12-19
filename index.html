@@ -71,6 +71,10 @@
   .nav-pill { border: 1px solid transparent; background: transparent; color: #cbd5e1; border-radius: 5px; padding: 4px 8px; font-size: .79rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
   .nav-pill:hover { background: rgba(255,255,255,0.09); color: #fff; }
   .nav-pill.active { background: var(--accent); color: #05211f; font-weight: 700; }
+  .group-box.extra-group { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.42); }
+  .group-box.extra-group .group-title { color: #fbbf24; }
+  .group-box.extra-group .nav-pill.active { background: #f59e0b; color: #1c1917; }
+  .nav-sep { width: 1px; height: 22px; background: #2c4a5e; margin: 0 2px; }
   main.stage { flex: 1; min-height: 0; background: #fff; }
   iframe#reportFrame { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
 </style>
@@ -204,6 +208,28 @@ function renderNav() {
       const b = document.createElement("button");
       b.className = "nav-pill" + (item.id === activeId ? " active" : "");
       b.textContent = g.btnLabel(item);
+      b.onclick = () => loadDoc(item.id);
+      div.appendChild(b);
+    });
+    box.appendChild(div);
+  });
+  const sep = document.createElement("div");
+  sep.className = "nav-sep";
+  box.appendChild(sep);
+  [
+    { title: "Maciej's Feedback", items: CATALOG.feedbackDocs || [] },
+    { title: "New Runs (Dec 19)", items: CATALOG.newRunsDocs || [] }
+  ].forEach(g => {
+    const div = document.createElement("div");
+    div.className = "group-box extra-group";
+    const lbl = document.createElement("span");
+    lbl.className = "group-title";
+    lbl.textContent = g.title;
+    div.appendChild(lbl);
+    g.items.forEach(item => {
+      const b = document.createElement("button");
+      b.className = "nav-pill" + (item.id === activeId ? " active" : "");
+      b.textContent = item.label;
       b.onclick = () => loadDoc(item.id);
       div.appendChild(b);
     });
